@@ -1,31 +1,31 @@
 @font-face {
-  font-family: 'Berylium';
+  font-family: 'IM Fell DW Pica';
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/berylium-regular.woff2') format('woff2');
+  src: url('fonts/IMFellDWPica-Regular.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
-  font-family: 'Berylium';
+  font-family: 'Im Fell DW Pica';
   font-style: italic;
   font-weight: 400;
-  src: url('fonts/berylium-italic.woff2') format('woff2');
+  src: url('fonts/IMFellDWPica-Italic.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
-  font-family: 'Berylium';
+  font-family: "IM Fell English";
   font-style: normal;
-  font-weight: 600;
-  src: url('fonts/berylium-bold.woff2') format('woff2');
+  font-weight: 400;
+  src: url('fonts/IMFellEnglish-Regular.woff2') format('woff2');
   font-display: swap;
 }
-@font-face {
-  font-family: 'Berylium';
-  font-style: italic;
-  font-weight: 600;
-  src: url('fonts/berylium-bold-italic.woff2') format('woff2');
-  font-display: swap;
-}  
+
+:root {
+  --bg: #f5f2e9;
+  --fg: #28251f;
+  --link: #356b58;
+  --link-hover: #013429;
+}
 
 html {
   font-size: 24px;
@@ -49,7 +49,7 @@ main {
   width: 100%;
   max-width: 52ch;
 
-  font: 1rem/1.6 "Berylium", serif;
+  font: 1rem/1.6 "IM Fell DW Pica", serif;
   text-align: justify;
   hyphens: auto;
 }
@@ -58,8 +58,9 @@ p {
   margin: 0 0 2rem 0;
 }
 
-strong, b, h1, h2, h3 {
-  font-weight: 600;
+h1, h2, h3 {
+  font-weight: 400;
+  font-family: "IM Fell English";
 }
 
 em, i {

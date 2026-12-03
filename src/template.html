@@ -5,16 +5,13 @@
   <title>$title$</title>
   <link rel="stylesheet" href="/style.css">
   <style>
-    body{
-    $if(bg)$
-      background: $bg$;
-    $endif$
-    $if(fg)$
-      color: $fg$;
-    $endif$
+    :root {
+      $if(bg)$--bg: $bg$;$endif$
+      $if(fg)$--fg: $fg$;$endif$
+      $if(link)$--link: $link$;$endif$
+      $if(link-hover)$--link-hover: $link-hover$;$endif$
     }
   </style>
-
 </head>
 
 <body>

@@ -37,6 +37,8 @@ html {
 }
 
 body {
+  background: var(--bg);
+  color: var(--fg);
   min-height: 100vh;
   padding: 6rem 1.5rem;
   box-sizing: border-box;
@@ -69,10 +71,12 @@ em, i {
 }
 
 a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset:  0.1em;
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
 }
 
 .title {

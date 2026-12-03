@@ -12,21 +12,24 @@ src = Path('src')
 scenes = Path('src/scenes')
 md_output = Path('out/md_fixed')
 site_output = Path('out/site')
-md_output.mkdir(parents=True, exist_ok=True)
-site_output.mkdir(parents=True, exist_ok=True)
 link_pattern = re.compile(r'\[([^\]]*)\]\(([^)]*?)([^/)]+)\.md\)')
 
 scene_map = {}
+palette_map = {}
 
 
 def build(obfuscate=False):
+    shutil.rmtree('out', ignore_errors=True)
+    md_output.mkdir(parents=True)
+    site_output.mkdir(parents=True)
     for s in scenes.rglob('*.md'):
         basename = os.path.basename(s)
-        if basename == 'index.md' or not obfuscate:
+        if basename == 'index.md' or basename == 'preface.md' or not obfuscate:
             scene_map[basename] = basename
         else:
             hash = hashlib.sha256(basename.encode('utf-8')).hexdigest()[:6]
             scene_map[basename] = hash
+        palette_map[Path(scene_map[basename]).stem] = s.parent.name
 
     assert len(scene_map) == len(set(scene_map.values())), 'no way'
 
@@ -50,6 +53,9 @@ def build(obfuscate=False):
 
     for md_file in md_output.glob('*.md'):
         md_name = md_file.relative_to(md_output).with_suffix('')
+        palette = palette_map[md_name.name]
+        if not Path(f'src/palettes/{palette}.yaml').is_file():
+            palette = 'main'
 
         if md_name.name == 'index':
             output_file = site_output / md_name.with_suffix('.html')
@@ -67,6 +73,7 @@ def build(obfuscate=False):
                 str(output_file),
                 '--from=markdown+markdown_attribute',
                 '--template=src/template.html',
+                f'--metadata-file=src/palettes/{palette}.yaml',
             ],
             check=True,
         )

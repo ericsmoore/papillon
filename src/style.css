@@ -20,13 +20,6 @@
   font-display: swap;
 }
 
-:root {
-  --bg: #f5f2e9;
-  --fg: #28251f;
-  --link: #356b58;
-  --link-hover: #013429;
-}
-
 html {
   font-size: 24px;
 }
